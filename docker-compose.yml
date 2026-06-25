@@ -1,0 +1,32 @@
+version: '3.8'
+
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: osint_backend
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend/output:/app/output
+    environment:
+      # หากต้องการใช้งาน Shodan ให้กำหนด SHODAN_API_KEY
+      - SHODAN_API_KEY=${SHODAN_API_KEY:-}
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        # เปลี่ยนเป็น IP ของ VPS หรือ Domain Name ถ้าเอาขึ้น Server จริง
+        - NEXT_PUBLIC_API_URL=${NEXT_PUBLIC_API_URL:-http://localhost:8000}
+    container_name: osint_frontend
+    ports:
+      - "3000:3000"
+    environment:
+      - NEXT_PUBLIC_API_URL=${NEXT_PUBLIC_API_URL:-http://localhost:8000}
+    depends_on:
+      - backend
+    restart: unless-stopped

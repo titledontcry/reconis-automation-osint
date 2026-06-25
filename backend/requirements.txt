@@ -1,0 +1,26 @@
+# Core async HTTP
+aiohttp>=3.9.0
+
+# DNS resolution
+dnspython>=2.6.0
+
+# Environment variables
+python-dotenv>=1.0.0
+
+# Pretty logging
+rich>=13.7.0
+
+# OSINT / Active scanning (optional — ใส่ API key ใน .env ก่อนใช้)
+shodan>=1.31.0
+
+# API / Web
+fastapi>=0.104.0
+uvicorn>=0.23.2
+
+# Screenshots
+playwright>=1.40.0
+
+# Report Generation
+jinja2>=3.1.2
+weasyprint>=60.0
+matplotlib>=3.8.2

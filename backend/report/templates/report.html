@@ -1,0 +1,162 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        font-size: 13px;
+        color: #222;
+        margin: 40px;
+      }
+      h1 {
+        font-size: 22px;
+        border-bottom: 2px solid #333;
+        padding-bottom: 8px;
+      }
+      h2 {
+        font-size: 16px;
+        color: #444;
+        margin-top: 24px;
+      }
+      .meta {
+        color: #666;
+        font-size: 12px;
+        margin-bottom: 24px;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 12px 0;
+      }
+      th {
+        background: #f0f0f0;
+        padding: 6px 10px;
+        text-align: left;
+        font-size: 12px;
+      }
+      td {
+        padding: 5px 10px;
+        border-bottom: 1px solid #eee;
+        font-size: 12px;
+      }
+      .critical {
+        background: #fee;
+        color: #a00;
+        font-weight: bold;
+        padding: 2px 6px;
+        border-radius: 3px;
+      }
+      .high {
+        background: #fff3e0;
+        color: #e65100;
+        padding: 2px 6px;
+        border-radius: 3px;
+      }
+      .medium {
+        background: #fffde7;
+        color: #856404;
+        padding: 2px 6px;
+        border-radius: 3px;
+      }
+      .low {
+        background: #e8f5e9;
+        color: #2e7d32;
+        padding: 2px 6px;
+        border-radius: 3px;
+      }
+      .summary-box {
+        background: #f8f8f8;
+        border-left: 4px solid #333;
+        padding: 12px 16px;
+        margin: 16px 0;
+      }
+      img.chart {
+        width: 100%;
+        max-width: 500px;
+        margin: 12px 0;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Recon Report: {{ domain }}</h1>
+    <p class="meta">
+      Generated: {{ generated_at }} | Subdomains found: {{ subdomains|length }}
+      | Hosts scanned: {{ hosts|length }}
+    </p>
+
+    <div class="summary-box">
+      <strong>Executive Summary</strong><br />
+      {{ summary }}
+    </div>
+
+    {% if chart_path %}
+    <img class="chart" src="{{ chart_path }}" alt="Severity distribution" />
+    {% endif %}
+
+    <h2>Subdomains Discovered ({{ subdomains|length }})</h2>
+    <table>
+      <tr>
+        <th>Subdomain</th>
+        <th>IP</th>
+        <th>Source</th>
+      </tr>
+      {% for s in subdomains %}
+      <tr>
+        <td>{{ s.name }}</td>
+        <td>{{ s.ip or '—' }}</td>
+        <td>{{ s.source }}</td>
+      </tr>
+      {% endfor %}
+    </table>
+
+    <h2>Hosts & Open Ports</h2>
+    {% for host in hosts %}
+    <h3>
+      {{ host.ip }} {% if host.hostname %}({{ host.hostname }}){% endif %}
+    </h3>
+    {% if host.tech_stack %}
+    <p>Tech stack: {{ host.tech_stack | join(', ') }}</p>
+    {% endif %}
+    <table>
+      <tr>
+        <th>Port</th>
+        <th>Protocol</th>
+        <th>Service</th>
+        <th>Banner</th>
+      </tr>
+      {% for p in host.ports %}
+      <tr>
+        <td>{{ p.number }}</td>
+        <td>{{ p.protocol }}</td>
+        <td>{{ p.service }}</td>
+        <td>{{ p.banner }}</td>
+      </tr>
+      {% endfor %}
+    </table>
+    {% endfor %}
+
+    <h2>Vulnerability Findings</h2>
+    {% for ip, vulns in host_vulns.items() %} {% if vulns %}
+    <h3>{{ ip }}</h3>
+    <table>
+      <tr>
+        <th>CVE</th>
+        <th>Severity</th>
+        <th>CVSS</th>
+        <th>Tech</th>
+        <th>Description</th>
+      </tr>
+      {% for v in vulns %}
+      <tr>
+        <td>{{ v.cve_id }}</td>
+        <td><span class="{{ v.severity|lower }}">{{ v.severity }}</span></td>
+        <td>{{ v.cvss_score }}</td>
+        <td>{{ v.affected_tech }}</td>
+        <td>{{ v.description }}</td>
+      </tr>
+      {% endfor %}
+    </table>
+    {% endif %} {% endfor %}
+  </body>
+</html>

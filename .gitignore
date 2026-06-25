@@ -1,0 +1,81 @@
+# Dependency directories
+node_modules/
+.venv/
+env/
+venv/
+ENV/
+bin/
+lib/
+lib64/
+include/
+share/
+
+# Next.js build output
+.next/
+out/
+
+# Production builds / packages
+build/
+dist/
+
+# OS-specific files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# IDEs and editors
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Environment files (sensitive info)
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+backend/.env
+backend/.env.local
+frontend/.env
+frontend/.env.local
+frontend/.env.production
+
+# SQLite database and temporary storage
+*.db
+*.db-journal
+*.sqlite3
+*.sqlite3-journal
+
+# Project output / Generated reports / Scans
+backend/output/
+output/
+backend/storage/*.db
+
+# Python bytecode / caches
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Playwright & browser binaries (if installed locally)
+.playwright/
+
+# Log files
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
